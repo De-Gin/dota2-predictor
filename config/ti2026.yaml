@@ -1,0 +1,55 @@
+# The International 2026 - Shanghai, Aug 13-23. 16 teams.
+# team_id / account_ids are resolved automatically from OpenDota data when
+# omitted; fill them in manually only if auto-resolution picks wrong.
+# aliases: alternative names as they appear in match data.
+
+teams:
+  - name: Team Falcons
+    aliases: [Falcons]
+  - name: Team Liquid
+    aliases: [Liquid]
+  - name: Tundra Esports
+    aliases: [Tundra]
+  - name: Aurora Gaming
+    aliases: [Aurora]
+  - name: Team Yandex
+    aliases: [Yandex]
+  - name: BetBoom Team
+    aliases: [BetBoom, BoomBoys]        # playing TI under "BoomBoys"
+  - name: Xtreme Gaming
+    aliases: [XG]
+  - name: Team Spirit
+    aliases: [Spirit]
+  - name: Natus Vincere
+    aliases: [NAVI, Na'Vi]
+  - name: Team Vision
+    aliases: [Vision, PARIVISION]       # former PARIVISION roster
+  - name: HULIGANI
+    aliases: [L1GA TEAM]                # former L1GA TEAM roster
+  - name: Team Resilience
+    aliases: [Resilience]
+  - name: Vici Gaming
+    aliases: [VG]
+  - name: LGD Gaming
+    aliases: [LGD, HEROIC]              # former HEROIC roster (SA)
+  - name: OG
+    aliases: []
+  - name: GamerLegion
+    aliases: [GL]
+
+# Groups unknown until Valve announces them; by default the simulator
+# splits by seeding (snake order of model rating). Replace with the real
+# groups when published, then re-run `predict ti`.
+groups: auto
+
+format:
+  group_stage:
+    kind: round_robin_bo2          # 1 point per game won (2-0 = 2, 1-1 = 1 each)
+    groups: 2
+    advance_upper: 4               # top N of each group -> upper bracket
+    advance_lower: 4               # next N -> lower bracket round 1 (bo1)
+  playoffs:
+    kind: double_elim_8
+    lower_r1_best_of: 1
+    grand_final_best_of: 5
+    default_best_of: 3
